@@ -3,9 +3,11 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase/client';
+import { useNewYear } from '@/lib/useNewYear';
 
 export default function LoginPage() {
   const router = useRouter();
+  const newYear = useNewYear();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -31,9 +33,10 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#2C241E] flex items-center justify-center p-4 sm:p-6">
+    <div className="min-h-screen bg-[#2C241E] flex items-center justify-center gap-20 p-4 sm:p-6">
       <form onSubmit={onSubmit} className="w-full max-w-md bg-[#3F2A1F] rounded-3xl p-6 sm:p-10 border border-[#5C4030] space-y-4">
         <p className="text-[#C8A77E] tracking-widest text-sm text-center">MA CHERIE</p>
+        {newYear && <p className="font-holiday text-4xl text-center text-[#F8F1E7]">С&nbsp;Новым годом!</p>}
         <h1 className="text-2xl sm:text-3xl font-semibold text-center">Вход в смену</h1>
         <div className="space-y-1">
           <label htmlFor="login-email" className="block text-sm text-[#C8A77E]">Email</label>
@@ -47,6 +50,10 @@ export default function LoginPage() {
         <button type="submit" disabled={loading} className="btn-primary w-full py-4 disabled:opacity-60">{loading ? 'Входим…' : 'Войти'}</button>
         <p className="text-xs text-[#C8A77E] text-center">Аккаунт создаёт админ. Открытая регистрация выключена.</p>
       </form>
+      {newYear && (
+        // eslint-disable-next-line @next/next/no-img-element -- статичный SVG, оптимизация не нужна
+        <img src="/ny-tree.svg" alt="" className="hidden lg:block w-80 h-auto" />
+      )}
     </div>
   );
 }
