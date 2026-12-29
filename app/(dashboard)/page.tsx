@@ -9,6 +9,7 @@ import { lineInZone, zoneLabel } from '@/lib/zone';
 import { bishkekDayStart, formatTime } from '@/lib/time';
 import { useSettings } from '@/lib/store/settingsStore';
 import { loadCashierZones } from '@/lib/cashierZones';
+import NewYearBanner from '@/components/holiday/NewYearBanner';
 
 type Snapshot = {
   revenue: number; ordersCount: number; avg: number; cash: number; transfer: number; discounts: number;
@@ -111,6 +112,7 @@ export default function DashboardPage() {
 
   return (
     <div className="max-w-screen-2xl mx-auto">
+      <NewYearBanner />
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
         <div>
           <h1 className="text-3xl sm:text-5xl font-semibold">{zoneLabel(zone)}</h1>
